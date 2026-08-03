@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Parcel Run Logistics provides fast, reliable courier and delivery services. Book by phone or WhatsApp." />
+  <title>Parcel Run Logistics | Fast & Reliable Delivery</title>
+
+  <style>
+    :root {
+      --red: #d71920;
+      --dark-red: #ad1117;
+      --yellow: #ffc400;
+      --dark: #161616;
+      --grey: #666;
+      --light: #f5f5f5;
+      --white: #ffffff;
+      --green: #25d366;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--white);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--white);
+      border-bottom: 1px solid #e8e8e8;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--dark);
+      letter-spacing: -0.5px;
+    }
+
+    .logo-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--red);
+      color: var(--yellow);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-style: italic;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 8px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-call {
+      background: var(--red);
+      color: var(--white);
+    }
+
+    .btn-call:hover {
+      background: var(--dark-red);
+    }
+
+    .btn-whatsapp {
+      background: var(--green);
+      color: var(--white);
+    }
+
+    .hero {
+      background:
+        linear-gradient(110deg, rgba(20,20,20,0.96), rgba(20,20,20,0.79)),
+        radial-gradient(circle at 85% 25%, rgba(255,196,0,0.28), transparent 35%);
+      color: var(--white);
+      padding: 96px 0 88px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: rgba(255,196,0,0.14);
+      border: 1px solid rgba(255,196,0,0.45);
+      color: var(--yellow);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.7rem, 6vw, 5.3rem);
+      line-height: 0.98;
+      letter-spacing: -3px;
+      margin-bottom: 24px;
+    }
+
+    h1 span {
+      color: var(--yellow);
+    }
+
+    .hero p {
+      max-width: 650px;
+      color: #dfdfdf;
+      font-size: 1.12rem;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero .btn {
+      min-height: 56px;
+      padding: 0 26px;
+    }
+
+    .delivery-card {
+      background: var(--white);
+      color: var(--dark);
+      padding: 32px;
+      border-radius: 20px;
+      box-shadow: 0 22px 60px rgba(0,0,0,0.3);
+      position: relative;
+    }
+
+    .delivery-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 8px;
+      background: linear-gradient(90deg, var(--red), var(--yellow));
+      border-radius: 20px 20px 0 0;
+    }
+
+    .delivery-card h2 {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+    }
+
+    .delivery-card p {
+      color: var(--grey);
+      font-size: 0.98rem;
+      margin-bottom: 22px;
+    }
+
+    .quick-list {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .quick-list li {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      font-weight: 700;
+    }
+
+    .tick {
+      color: var(--red);
+      font-weight: 900;
+    }
+
+    section {
+      padding: 76px 0;
+    }
+
+    .section-heading {
+      max-width: 700px;
+      margin-bottom: 36px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.08;
+      letter-spacing: -1.5px;
+      margin-bottom: 12px;
+    }
+
+    .section-heading p {
+      color: var(--grey);
+    }
+
+    .services {
+      background: var(--light);
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 28px;
+      border: 1px solid #e8e8e8;
+      transition: 0.2s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.08);
+    }
+
+    .service-icon {
+      width: 50px;
+      height: 50px;
+      background: #fff2f2;
+      color: var(--red);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      margin-bottom: 18px;
+    }
+
+    .service-card h3 {
+      margin-bottom: 8px;
+      font-size: 1.2rem;
+    }
+
+    .service-card p {
+      color: var(--grey);
+      font-size: 0.96rem;
+    }
+
+    .booking {
+      background: var(--red);
+      color: var(--white);
+    }
+
+    .booking-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 34px;
+    }
+
+    .booking h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.05;
+      margin-bottom: 12px;
+    }
+
+    .booking p {
+      color: #ffe7e7;
+      max-width: 640px;
+    }
+
+    .booking-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .booking .btn-call {
+      background: var(--white);
+      color: var(--red);
+    }
+
+    .booking .btn-whatsapp {
+      border: 2px solid rgba(255,255,255,0.35);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 54px;
+      align-items: start;
+    }
+
+    .contact-card {
+      background: var(--light);
+      padding: 30px;
+      border-radius: 16px;
+    }
+
+    .contact-row {
+      margin-bottom: 22px;
+    }
+
+    .contact-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .contact-label {
+      color: var(--grey);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .contact-value,
+    .contact-value a {
+      color: var(--dark);
+      font-weight: 700;
+    }
+
+    footer {
+      background: var(--dark);
+      color: #c9c9c9;
+      padding: 28px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.9rem;
+    }
+
+    .floating-whatsapp {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--green);
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      font-size: 1.55rem;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.22);
+      z-index: 20;
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-grid {
+        gap: 38px;
+      }
+
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .booking-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-actions .btn-call {
+        display: none;
+      }
+
+      h1 {
+        letter-spacing: -2px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        width: min(92%, 1120px);
+      }
+
+      .logo {
+        font-size: 1.05rem;
+      }
+
+      .logo-mark {
+        width: 39px;
+        height: 39px;
+      }
+
+      .nav-actions .btn {
+        min-height: 42px;
+        padding: 0 13px;
+        font-size: 0.86rem;
+      }
+
+      .hero {
+        padding: 70px 0;
+      }
+
+      .hero-actions,
+      .booking-actions {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .hero-actions .btn,
+      .booking-actions .btn {
+        width: 100%;
+      }
+
+      .delivery-card {
+        padding: 26px;
+      }
+
+      section {
+        padding: 58px 0;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo" aria-label="Parcel Run Logistics home">
+        <span class="logo-mark">PR</span>
+        <span>PARCEL RUN LOGISTICS</span>
+      </a>
+
+      <div class="nav-actions">
+        <a class="btn btn-call" href="tel:+447878868542">Call Now</a>
+        <a class="btn btn-whatsapp"
+           href="https://wa.me/447878868542?text=Hello%20Parcel%20Run%2C%20I%20would%20like%20to%20book%20a%20delivery."
+           target="_blank"
+           rel="noopener">
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Fast • Reliable • Direct</span>
+          <h1>Your parcel.<br><span>Our priority.</span></h1>
+          <p>
+            Simple, dependable courier and logistics services. To arrange a collection
+            or delivery, call us directly or send us a message on WhatsApp.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-call" href="tel:+447878868542">☎ Call 07878 868542</a>
+            <a class="btn btn-whatsapp"
+               href="https://wa.me/447878868542?text=Hello%20Parcel%20Run%2C%20I%20would%20like%20a%20delivery%20quote."
+               target="_blank"
+               rel="noopener">
+              Message on WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <aside class="delivery-card">
+          <h2>Book a delivery</h2>
+          <p>Send us the collection address, delivery address, parcel details and preferred time.</p>
+
+          <ul class="quick-list">
+            <li><span class="tick">✓</span> Quick quote by phone or WhatsApp</li>
+            <li><span class="tick">✓</span> Same-day and scheduled delivery enquiries</li>
+            <li><span class="tick">✓</span> Friendly, direct customer service</li>
+          </ul>
+
+          <a class="btn btn-whatsapp"
+             style="width:100%;"
+             href="https://wa.me/447878868542?text=Hello%20Parcel%20Run%2C%20please%20can%20I%20get%20a%20quote%3F"
+             target="_blank"
+             rel="noopener">
+            Get a Quote
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="services">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Delivery made simple</h2>
+          <p>
+            No complicated booking forms. Speak to us directly and we will help arrange
+            the right delivery service for your needs.
+          </p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card">
+            <div class="service-icon">⚡</div>
+            <h3>Same-Day Delivery</h3>
+            <p>Urgent parcel or item? Contact us to check availability for a fast collection and delivery.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">📦</div>
+            <h3>Parcel Collection</h3>
+            <p>Convenient collection from homes, offices, shops and other agreed locations.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">🚐</div>
+            <h3>Business Deliveries</h3>
+            <p>Flexible courier support for local businesses requiring dependable transport.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="booking">
+      <div class="container booking-inner">
+        <div>
+          <h2>Ready to book?</h2>
+          <p>
+            Call or WhatsApp Parcel Run Logistics with your collection and delivery details.
+          </p>
+        </div>
+
+        <div class="booking-actions">
+          <a class="btn btn-call" href="tel:+447878868542">Call 07878 868542</a>
+          <a class="btn btn-whatsapp"
+             href="https://wa.me/447878868542?text=Hello%20Parcel%20Run%2C%20I%20would%20like%20to%20book%20a%20delivery."
+             target="_blank"
+             rel="noopener">
+            WhatsApp Us
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container contact-grid">
+        <div class="section-heading">
+          <h2>Contact Parcel Run</h2>
+          <p>
+            For bookings, quotes and delivery enquiries, contact us directly by phone or WhatsApp.
+          </p>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-row">
+            <div class="contact-label">Phone & WhatsApp</div>
+            <div class="contact-value">
+              <a href="tel:+447878868542">07878 868542</a>
+            </div>
+          </div>
+
+          <div class="contact-row">
+            <div class="contact-label">Registered Office</div>
+            <div class="contact-value">
+              71–75 Shelton Street<br>
+              Covent Garden<br>
+              London<br>
+              United Kingdom<br>
+              WC2H 9JQ
+            </div>
+          </div>
+
+          <div class="contact-row">
+            <div class="contact-label">Bookings</div>
+            <div class="contact-value">By telephone or WhatsApp message</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> Parcel Run Logistics. All rights reserved.</div>
+      <div>Registered office: 71–75 Shelton Street, London, WC2H 9JQ</div>
+    </div>
+  </footer>
+
+  <a class="floating-whatsapp"
+     href="https://wa.me/447878868542?text=Hello%20Parcel%20Run%2C%20I%20would%20like%20to%20book%20a%20delivery."
+     target="_blank"
+     rel="noopener"
+     aria-label="Message Parcel Run on WhatsApp">
+    ☎
+  </a>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
